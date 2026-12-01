@@ -14,7 +14,9 @@ dependencies:
 
   # Magnum's single-campaign turnkey PIKD dependency. Its generic experience,
   # API, UI, AR, location, and visual dependencies resolve transitively.
-  pikd_flutter_magnum_experience: ^0.8.0-beta.14
+  pikd_flutter_magnum_experience: 0.8.0-beta.15
+  # Optional camera scanner for the AR screen's QR button (opt in with PIKD_QR_SCAN=true).
+  pikd_flutter_qr: 0.8.0-beta.15
 
 dev_dependencies:
   flutter_test:
