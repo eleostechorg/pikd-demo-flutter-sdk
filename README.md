@@ -2,8 +2,8 @@
 
 This runnable app shows Magnum's intended host integration: your app presents
 a PIKD entry point, then `pikd_flutter_magnum_experience` owns the complete
-PIKD journey — single-challenge Explore, Mechanics, AR collection, Leaderboard,
-and My Collections.
+PIKD campaign with Mechanics, AR poster or QR collection, Leaderboard, and My
+Collections. Explore is available when the map tab is enabled.
 
 Use it to validate your environment before adding PIKD to an existing Flutter
 application. For the integration steps, see
@@ -11,18 +11,18 @@ application. For the integration steps, see
 
 ## What you need
 
-PIKD provides these five values for your tenant:
+Configure these values in the demo:
 
 - `PIKD_BASE` — the `/sdk/v1` base URL.
 - `PIKD_SDK_KEY` — the tenant SDK key.
 - `PIKD_USER` — a stable, opaque test-user reference.
 - `PIKD_UI_LOCALE` — the PIKD interface language: `ru` or `kk`.
-- `PIKD_CONTENT_LANGUAGE_REF` — the tenant-supported language for returned
-  collectible and challenge content, supplied by PIKD.
+- `PIKD_MARKER_SCAN` and `PIKD_QR_SCAN` — enable poster recognition and QR fallback for the demo.
+- `PIKD_SHOW_MAP_TAB` — set to `false` for the poster campaign.
 
 You provide:
 
-- Flutter 3.44 or later and Dart 3.10 or later.
+- Flutter 3.47.8 to reproduce the demo’s dependency lockfile.
 - A physical ARKit- or ARCore-capable device for AR verification.
 - Your Google Maps SDK keys for Explore.
 - Normal Apple and Android application signing configuration.
@@ -39,7 +39,7 @@ flutter pub get
 cp config/pikd.example.json config/pikd.local.json
 ```
 
-Fill `config/pikd.local.json` with the five PIKD values. It is ignored by Git;
+Fill `config/pikd.local.json` with the values above. It is ignored by Git;
 do not commit it. `PIKD_USER` should be an opaque ID from your user system, not
 an email address or other PII.
 
@@ -104,37 +104,25 @@ that also uses AndroidX FragmentActivity plugins such as `local_auth`. When AR
 opens, the SDK automatically checks Google Play Services for AR and offers its
 standard install/update flow where required.
 
-## 4. Verify the PIKD flow
+## 4. Try the poster and QR flow
 
-1. Select **Open PIKD**.
-2. In Explore, allow location access and confirm the map loads.
-3. Confirm Explore opens with Magnum's one active challenge already selected;
-   there is no challenge picker or clear button.
-4. Select an available collectible and choose **Collect** when you are in range.
-5. Allow camera access, then confirm the AR camera, 3D asset, and controls
-   render.
-6. Collect the asset and confirm the returned result state.
-7. Open **Mechanics**, **Leaderboard**, and **My Collections**. Mechanics must
-   open the active challenge directly with no comments; Leaderboard must not show
-   raw user references, avatar slots, or a player count; My Collections must
-   show owned items directly without profile details or tabs.
-
-The SDK’s collection radius is 5 metres. PIKD enables the tenant content used
-for your evaluation; if nothing appears on the map, contact PIKD with your test
-location rather than changing application code.
+1. Select **Open PIKD**, then open AR and grant camera and location access.
+2. Point the camera at a campaign poster, then collect the item it reveals.
+3. Use the QR button with a different eligible claim to try the fallback.
+4. Open **Mechanics**, **Leaderboard**, and **My Collections** to view the campaign and items.
 
 ## Troubleshooting
 
 | Symptom | Check |
 |---|---|
 | A PIKD package cannot be resolved | Confirm pub.dev is reachable and run `flutter pub get` again. |
-| Configuration-required screen | Confirm all five values exist in `config/pikd.local.json`. |
+| Configuration-required screen | Confirm the base URL, SDK key, and user reference are set in `config/pikd.local.json`. |
 | Blank or grey map | Check Maps SDK enablement and your platform-specific key restrictions. |
 | Android reports missing Maps configuration | Create `android/keys.properties` and set `MAPS_API_KEY`. |
 | Map loads but no collectible appears | Confirm PIKD has enabled content near your test location. |
 | No Collect action | Move within the configured 5-metre collection radius. |
 | AR camera does not open | Use a supported physical device and grant camera/location permissions. |
-| SwiftPM or PIKDARKit error | Confirm Flutter 3.44+ and rerun the iOS script. |
+| SwiftPM or PIKDARKit error | Use Flutter 3.47.8 and rerun the iOS script. |
 | `google_maps_flutter_ios` SwiftPM warning | This is an upstream Maps-plugin warning. Flutter currently falls back to CocoaPods for that plugin. |
 
 ## Credentials and licence

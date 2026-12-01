@@ -9,10 +9,11 @@ Explore, Mechanics, AR/Collect, Leaderboard, and My Collections.
 
 ```yaml
 dependencies:
-  pikd_flutter_magnum_experience: ^0.8.0-beta.9
+  pikd_flutter_magnum_experience: 0.8.0-beta.15
+  pikd_flutter_qr: 0.8.0-beta.15
 ```
 
-Run `flutter pub get`.
+Run `flutter pub get`. The QR package provides the optional QR fallback.
 
 ## 2. Complete platform setup
 
@@ -20,7 +21,11 @@ Run `flutter pub get`.
 
 - Set `minSdk` to 24 or later and use JDK 17.
 - Keep `google()` and `mavenCentral()` in dependency repositories.
-- Add camera and coarse/fine-location permissions.
+- Add camera and coarse/fine-location permissions. Put the camera entry directly under `<manifest>`:
+
+  ```xml
+  <uses-permission android:name="android.permission.CAMERA" />
+  ```
 - Configure `com.google.android.geo.API_KEY` with your Android Maps key.
 - Keep your existing host activity. If you use `local_auth` or another
   FragmentActivity-based plugin, extend `FlutterFragmentActivity`:
@@ -37,13 +42,18 @@ ARCore remains optional for your app. When a user opens the AR camera, the SDK
 checks whether Google Play Services for AR is ready and automatically opens
 Google's standard install or update flow when needed. Do not add a separate
 ARCore preflight. If the component cannot be installed or the device is not
-supported, PIKD shows a recovery screen and returns the user to the map.
+supported, PIKD shows a recovery screen and returns the user to the experience.
 
 ### iOS
 
-- Use Flutter 3.44 or later.
+- Use Flutter 3.47.8 for the beta.15 reference build.
 - Set deployment target to iOS 15.0 or later.
-- Add `NSCameraUsageDescription` and `NSLocationWhenInUseUsageDescription`.
+- Add `NSLocationWhenInUseUsageDescription` and the camera usage description to the main dictionary in `ios/Runner/Info.plist`:
+
+  ```xml
+  <key>NSCameraUsageDescription</key>
+  <string>Use the camera to recognise campaign posters and scan QR codes.</string>
+  ```
 - Initialize Google Maps with your iOS Maps key if you use Explore.
 - Verify AR on a physical device.
 
@@ -54,8 +64,13 @@ must be a stable, opaque string; an integer client ID should use `toString()`.
 
 ```dart
 import 'package:pikd_flutter_magnum_experience/pikd_flutter_magnum_experience.dart';
+import 'package:pikd_flutter_qr/pikd_flutter_qr.dart';
 
-Future<void> openPikd(BuildContext context, int clientId) {
+Future<void> openPikd(
+  BuildContext context,
+  int clientId, {
+  required bool isEligibleEmployee,
+}) {
   return PikdMagnumExperience.open(
     context,
     configuration: PikdMagnumExperienceConfiguration(
@@ -67,6 +82,10 @@ Future<void> openPikd(BuildContext context, int clientId) {
       // Use the tenant-supported API content language supplied by PIKD.
       contentLanguageRef: pikdContentLanguageRef,
       theme: appPikdTheme,
+      enableMarkerScan: isEligibleEmployee,
+      enableQrScan: true,
+      qrScanner: const PikdMobileScannerQrScanner(),
+      showMapTab: false,
     ),
   );
 }
@@ -81,6 +100,14 @@ comments, hides leaderboard avatars, and uses localized participant labels for
 non-current ranks. It exposes My Collections as a direct item grid. A new active
 challenge requires
 no host-app rebuild.
+
+Read employee eligibility from the authenticated host session. If eligibility
+also controls rewards, enforce it in the campaign backend. The example enables
+QR fallback for users who can open the challenge.
+
+The Magnum facade displays a nonblank completion message from the server in
+the collect success dialog. When the message is absent, it displays the standard
+collection confirmation.
 
 Your PIKD banner or launch button remains host-app UI. Localize that entry point
 with your app, while keeping `PIKD` as the product name.
@@ -118,14 +145,20 @@ packages remain available:
 
 ```yaml
 dependencies:
-  pikd_flutter_api: ^0.8.0-beta.9
-  pikd_flutter_ui: ^0.8.0-beta.9
-  pikd_flutter_ar: ^0.8.0-beta.9
+  pikd_flutter_api: 0.8.0-beta.15
+  pikd_flutter_ui: 0.8.0-beta.15
+  pikd_flutter_ar: 0.8.0-beta.15
 ```
 
 Those packages expose the typed API client, individual PIKD widgets, and the
 native AR bridge respectively. With that path, your app owns the screen
 orchestration, AR lifecycle, and collection flow.
+
+## Prepare poster artwork
+
+- Use clear, visually distinct designs with strong contrast and details across the image. Avoid repeated patterns and variants that differ only in small text.
+- Provide the final print file, matching flat artwork, printed width in centimetres, and the collectible and fallback QR for each poster.
+- Allow time before printing to register and check each design on iPhone and Android. Include the intended side-by-side layout for similar posters.
 
 ## Release checklist
 
