@@ -3,5 +3,7 @@
   "PIKD_SDK_KEY": "provided-by-pikd",
   "PIKD_USER": "your-opaque-test-user-reference",
   "PIKD_UI_LOCALE": "ru",
-  "PIKD_CONTENT_LANGUAGE_REF": "provided-by-pikd"
+  "PIKD_MARKER_SCAN": true,
+  "PIKD_QR_SCAN": true,
+  "PIKD_SHOW_MAP_TAB": false
 }

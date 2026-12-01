@@ -19,3 +19,6 @@ import GoogleMaps
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
+
+/// UIScene lifecycle adoption (required when built with the iOS 26+ SDK, otherwise launch traps).
+class SceneDelegate: FlutterSceneDelegate {}

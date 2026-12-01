@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pikd_flutter_magnum_experience/pikd_flutter_magnum_experience.dart';
+import 'package:pikd_flutter_qr/pikd_flutter_qr.dart';
+
 
 /// Local values are supplied with `--dart-define-from-file`. The demo does not
 /// contain a fallback tenant or fabricated data, so an incomplete setup is
@@ -21,6 +23,21 @@ const _collectRadiusMetersValue = String.fromEnvironment(
   'PIKD_DEMO_COLLECT_RADIUS_M',
 );
 final _collectRadiusMeters = double.tryParse(_collectRadiusMetersValue) ?? 5;
+
+/// Opt in to the AR screen's QR scan button (`"PIKD_QR_SCAN": true` in the local config). Off by default,
+/// exactly as for a partner: nothing about AR changes unless the host turns it on.
+const _qrScan = bool.fromEnvironment('PIKD_QR_SCAN');
+// Unset = automatic (the map tab follows the active challenge); "true" / "false" forces it.
+const _showMapTabDefine = String.fromEnvironment('PIKD_SHOW_MAP_TAB');
+const bool? _showMapTab = _showMapTabDefine == 'true'
+    ? true
+    : _showMapTabDefine == 'false'
+        ? false
+        : null;
+
+/// Opt in to poster recognition inside the AR screen (`"PIKD_MARKER_SCAN": true` in the local config).
+/// Off by default, and independent of [_qrScan]: needs no scanner package.
+const _markerScan = bool.fromEnvironment('PIKD_MARKER_SCAN');
 
 /// Magnum's published palette. Cera Pro is commercially licensed and is not
 /// redistributed here, so this demo uses the SDK's bundled OFL-licensed
@@ -147,6 +164,7 @@ class _DemoStrings {
   };
 }
 
+
 void main() => runApp(const PikdExperienceDemoApp());
 
 class PikdExperienceDemoApp extends StatelessWidget {
@@ -199,6 +217,10 @@ class _DemoHomeState extends State<_DemoHome> {
           contentLanguageRef: _locale.languageCode,
           collectRadiusMeters: _collectRadiusMeters,
           theme: _magnumTheme,
+          showMapTab: _showMapTab,
+          enableQrScan: _qrScan,
+          qrScanner: _qrScan ? const PikdMobileScannerQrScanner() : null,
+          enableMarkerScan: _markerScan,
         ),
       );
     } on StateError catch (error) {
