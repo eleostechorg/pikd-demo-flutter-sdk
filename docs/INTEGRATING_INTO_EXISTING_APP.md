@@ -2,18 +2,19 @@
 
 For Magnum's full PIKD campaign experience, use the turnkey facade. Your app
 authenticates the user, supplies tenant configuration, presents a PIKD entry
-point, and receives control again when PIKD closes. The SDK owns fixed-campaign
-Explore, Mechanics, AR/Collect, Leaderboard, and My Collections.
+point, and receives control again when PIKD closes. The SDK owns Mechanics,
+AR collection, Leaderboard, and My Collections. Explore is optional.
 
 ## 1. Add the turnkey package
 
 ```yaml
 dependencies:
-  pikd_flutter_magnum_experience: 0.8.0-beta.15
-  pikd_flutter_qr: 0.8.0-beta.15
+  pikd_flutter_magnum_experience: 0.8.0-beta.16
+  pikd_flutter_qr: 0.8.0-beta.16
 ```
 
-Run `flutter pub get`. The QR package provides the optional QR fallback.
+Run `flutter pub get`. The QR package supplies the scanner used below and
+accepts `mobile_scanner: ^7.4.1`, which is compatible with host apps on `^7.4.2`.
 
 ## 2. Complete platform setup
 
@@ -46,13 +47,13 @@ supported, PIKD shows a recovery screen and returns the user to the experience.
 
 ### iOS
 
-- Use Flutter 3.47.8 for the beta.15 reference build.
+- SwiftPM support starts at Flutter 3.44. To reproduce the reference demo lockfile, use Flutter 3.47 or later with Dart 3.13 or later.
 - Set deployment target to iOS 15.0 or later.
 - Add `NSLocationWhenInUseUsageDescription` and the camera usage description to the main dictionary in `ios/Runner/Info.plist`:
 
   ```xml
   <key>NSCameraUsageDescription</key>
-  <string>Use the camera to recognise campaign posters and scan QR codes.</string>
+  <string>Use the camera to scan campaign QR codes and collect items in AR.</string>
   ```
 - Initialize Google Maps with your iOS Maps key if you use Explore.
 - Verify AR on a physical device.
@@ -68,9 +69,8 @@ import 'package:pikd_flutter_qr/pikd_flutter_qr.dart';
 
 Future<void> openPikd(
   BuildContext context,
-  int clientId, {
-  required bool isEligibleEmployee,
-}) {
+  int clientId,
+) {
   return PikdMagnumExperience.open(
     context,
     configuration: PikdMagnumExperienceConfiguration(
@@ -82,10 +82,9 @@ Future<void> openPikd(
       // Use the tenant-supported API content language supplied by PIKD.
       contentLanguageRef: pikdContentLanguageRef,
       theme: appPikdTheme,
-      enableMarkerScan: isEligibleEmployee,
       enableQrScan: true,
       qrScanner: const PikdMobileScannerQrScanner(),
-      showMapTab: false,
+      // Set showMapTab: true to enable Explore.
     ),
   );
 }
@@ -101,12 +100,13 @@ non-current ranks. It exposes My Collections as a direct item grid. A new active
 challenge requires
 no host-app rebuild.
 
-Read employee eligibility from the authenticated host session. If eligibility
-also controls rewards, enforce it in the campaign backend. The example enables
-QR fallback for users who can open the challenge.
+Tapping the camera tab opens the QR scanner. A valid campaign code opens AR
+with its collectible. Cancel returns the user to the previous tab. Explore is
+hidden by default, so the experience opens on Mechanics. Set `showMapTab: true`
+to show Explore.
 
 The Magnum facade displays a nonblank completion message from the server in
-the collect success dialog. When the message is absent, it displays the standard
+the collect success dialog. When the message is absent or blank, it displays the standard
 collection confirmation.
 
 Your PIKD banner or launch button remains host-app UI. Localize that entry point
@@ -145,20 +145,14 @@ packages remain available:
 
 ```yaml
 dependencies:
-  pikd_flutter_api: 0.8.0-beta.15
-  pikd_flutter_ui: 0.8.0-beta.15
-  pikd_flutter_ar: 0.8.0-beta.15
+  pikd_flutter_api: 0.8.0-beta.16
+  pikd_flutter_ui: 0.8.0-beta.16
+  pikd_flutter_ar: 0.8.0-beta.16
 ```
 
 Those packages expose the typed API client, individual PIKD widgets, and the
 native AR bridge respectively. With that path, your app owns the screen
 orchestration, AR lifecycle, and collection flow.
-
-## Prepare poster artwork
-
-- Use clear, visually distinct designs with strong contrast and details across the image. Avoid repeated patterns and variants that differ only in small text.
-- Provide the final print file, matching flat artwork, printed width in centimetres, and the collectible and fallback QR for each poster.
-- Allow time before printing to register and check each design on iPhone and Android. Include the intended side-by-side layout for similar posters.
 
 ## Release checklist
 

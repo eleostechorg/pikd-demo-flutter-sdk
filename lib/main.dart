@@ -24,16 +24,9 @@ const _collectRadiusMetersValue = String.fromEnvironment(
 );
 final _collectRadiusMeters = double.tryParse(_collectRadiusMetersValue) ?? 5;
 
-/// Opt in to the AR screen's QR scan button (`"PIKD_QR_SCAN": true` in the local config). Off by default,
-/// exactly as for a partner: nothing about AR changes unless the host turns it on.
-const _qrScan = bool.fromEnvironment('PIKD_QR_SCAN');
-// Unset = automatic (the map tab follows the active challenge); "true" / "false" forces it.
-const _showMapTabDefine = String.fromEnvironment('PIKD_SHOW_MAP_TAB');
-const bool? _showMapTab = _showMapTabDefine == 'true'
-    ? true
-    : _showMapTabDefine == 'false'
-        ? false
-        : null;
+// The demo opens the QR scanner from the camera tab by default.
+const _qrScan = bool.fromEnvironment('PIKD_QR_SCAN', defaultValue: true);
+const _showMapTab = bool.fromEnvironment('PIKD_SHOW_MAP_TAB');
 
 /// Opt in to poster recognition inside the AR screen (`"PIKD_MARKER_SCAN": true` in the local config).
 /// Off by default, and independent of [_qrScan]: needs no scanner package.
