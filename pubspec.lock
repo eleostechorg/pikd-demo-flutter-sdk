@@ -178,10 +178,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_cache_manager
-      sha256: a42024cf8bbb7e1f4d2875301660f62543601a4c3b20119ea9a683e4d191d0f4
+      sha256: d2be040b4d61122ad05b9d27c3f916d1e8cc9b22d04be9fcc58c52c4b80a3677
       url: "https://pub.dev"
     source: hosted
-    version: "3.5.0"
+    version: "3.6.0"
   flutter_lints:
     dependency: "direct dev"
     description:
@@ -236,58 +236,58 @@ packages:
     dependency: transitive
     description:
       name: geolocator
-      sha256: "2b3bc0f7320d5a5fa02f8209ffcf1aaa7c2cabb7b2bedbc0cfeb5ff2778b8b09"
+      sha256: "21a6edcc4f265686b0a2662c0bd0e111b3351a8c83c8bcc7f9f86978ec4c7223"
       url: "https://pub.dev"
     source: hosted
-    version: "14.1.2"
+    version: "14.2.0"
   geolocator_android:
     dependency: transitive
     description:
       name: geolocator_android
-      sha256: e67583809a1fab5f4a2255902978e2bc095ace9451fde0d9624e54facd0a5c22
+      sha256: "3480fe3fb5511872b9522da4a5296869d14e3d84a9bd970058f5c05439a326c8"
       url: "https://pub.dev"
     source: hosted
-    version: "5.2.1"
+    version: "5.3.0"
   geolocator_apple:
     dependency: transitive
     description:
       name: geolocator_apple
-      sha256: b19444110277c42f9783eb59bf475ab63758d8d4240710244905f545b957b2c5
+      sha256: "747c46f878b502c1d794f3766d3ad66483699bd45acc1fff2fc5bcc90fad7868"
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.4"
+    version: "2.5.0"
   geolocator_linux:
     dependency: transitive
     description:
       name: geolocator_linux
-      sha256: "3da7420f11c3496511a5bd3c18fd67b88e5659f12e46b7ce00a788f6996e850a"
+      sha256: "6144ad9e11e45ab64312ef647e9c1c4b44ea3a606cde31b3c3a17e5f49247e34"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.6"
+    version: "0.3.0"
   geolocator_platform_interface:
     dependency: transitive
     description:
       name: geolocator_platform_interface
-      sha256: e012af6b7e2674e7500237ab11e44ac9119e87fd0105e7bb55cde1750e8e5d80
+      sha256: e17486767614611b270fa9939186f112ea427a36ab5e9f7a785063aae38b4d56
       url: "https://pub.dev"
     source: hosted
-    version: "4.4.1"
+    version: "4.5.0"
   geolocator_web:
     dependency: transitive
     description:
       name: geolocator_web
-      sha256: "19e485a0f8d6a88abcf9c53cba3a4105e14b7435ed8ac1c108c067b938fe8429"
+      sha256: ee19d26b647c244a0b3c8b8c06a152a7f348146578f88f68ec9621bcd8bb2f3a
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.4"
+    version: "4.2.0"
   geolocator_windows:
     dependency: transitive
     description:
       name: geolocator_windows
-      sha256: "175435404d20278ffd220de83c2ca293b73db95eafbdc8131fe8609be1421eb6"
+      sha256: ab62a5c33644e608e5efebcee1bcd074e05cdfdf016e4cdf96e3f56298356198
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.5"
+    version: "0.3.0"
   google_maps:
     dependency: transitive
     description:
@@ -300,10 +300,10 @@ packages:
     dependency: transitive
     description:
       name: google_maps_flutter
-      sha256: "5242ad4688b15470914121188740f2b54fb46be8addb7289b1a877d9e5e99ee8"
+      sha256: a6778cd1024e90a18213d81454ad4dd60f5c28d9f062d965c62debce51f360cb
       url: "https://pub.dev"
     source: hosted
-    version: "2.20.0"
+    version: "2.20.1"
   google_maps_flutter_android:
     dependency: transitive
     description:
@@ -484,10 +484,10 @@ packages:
     dependency: transitive
     description:
       name: mobile_scanner
-      sha256: "6b943ee30e7d9fa6bcab4238b6428e8df223be3731b9b75446fe8781dbd2286f"
+      sha256: "175c62fc813c2bd762757359a2088f8cbdb72020cf85d4cd27fc4d3fe59be058"
       url: "https://pub.dev"
     source: hosted
-    version: "7.4.1"
+    version: "7.5.0"
   objective_c:
     dependency: transitive
     description:
@@ -612,50 +612,50 @@ packages:
     dependency: transitive
     description:
       name: pikd_flutter_api
-      sha256: "10060693dcb4b1ad442605203fca270b5d4d25bf44886f5bb9ac962b6848be1a"
+      sha256: "2d3d4a2d20ba01fbfde8170f6a019cbd4a9c101bccb7de5d71c3046de339cc62"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0-beta.15"
+    version: "0.8.0-beta.16"
   pikd_flutter_ar:
     dependency: transitive
     description:
       name: pikd_flutter_ar
-      sha256: "517a51ab3f4af030830f07b1d7cc679be0c4b7709bc18bbc5f5021029a55845b"
+      sha256: "84eef10803578db70ed651a434f1e43449ce2d60b79d70b8ac35e488eb1198df"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0-beta.15"
+    version: "0.8.0-beta.16"
   pikd_flutter_experience:
     dependency: transitive
     description:
       name: pikd_flutter_experience
-      sha256: "9e9e1388daf724edd33da3f54b4d4222bb0a28c05210645f28927b6db074a47b"
+      sha256: "527a3c99082a5e06252ff8a9ae1ec6b7caec1502795de41eac5142d1a92ccf5b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0-beta.15"
+    version: "0.8.0-beta.16"
   pikd_flutter_magnum_experience:
     dependency: "direct main"
     description:
       name: pikd_flutter_magnum_experience
-      sha256: "68378cb1b8d77140a17e957845c9282a5d60e8d6209acbd49c660a7800a64464"
+      sha256: f327c284088c0980ee30dbc326dd5921becfbc7e83d3873f3efeed5b826e4a41
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0-beta.15"
+    version: "0.8.0-beta.16"
   pikd_flutter_qr:
     dependency: "direct main"
     description:
       name: pikd_flutter_qr
-      sha256: "31bf7331f44012606f09a3c51c2a289ea5291832065509df3ea553ad8d458c57"
+      sha256: "3b2308f55d5ad5a349062525f1544ec1db70aafdfd6b2ac67f9b0bd8c45a8347"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0-beta.15"
+    version: "0.8.0-beta.16"
   pikd_flutter_ui:
     dependency: transitive
     description:
       name: pikd_flutter_ui
-      sha256: "1df5fddf5d4c00c6f894726bf77410312daa6500811900371c609759d251e67e"
+      sha256: "2dfefc44c529cade090f2e80a6db811c5103206b1f4301dce33531a66a6b4c3f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0-beta.15"
+    version: "0.8.0-beta.16"
   platform:
     dependency: transitive
     description:
@@ -801,10 +801,10 @@ packages:
     dependency: transitive
     description:
       name: synchronized
-      sha256: a77637ebe1460f3b48cac89a790d2eb634f0a8593cab0d3f340c6db174ba9b94
+      sha256: "3f8b360310b57da8e8e01834f2a8d79568d55f0b14c2b150553830750692e03f"
       url: "https://pub.dev"
     source: hosted
-    version: "3.6.1+1"
+    version: "3.6.1+2"
   term_glyph:
     dependency: transitive
     description:
