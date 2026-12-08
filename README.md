@@ -2,7 +2,7 @@
 
 This runnable app shows Magnum's intended host integration: your app presents
 a PIKD entry point, then `pikd_flutter_magnum_experience` owns the complete
-PIKD campaign with Mechanics, AR poster or QR collection, Leaderboard, and My
+PIKD campaign with Mechanics, QR collection in AR, Leaderboard, and My
 Collections. Explore is available when the map tab is enabled.
 
 Use it to validate your environment before adding PIKD to an existing Flutter
@@ -17,12 +17,12 @@ Configure these values in the demo:
 - `PIKD_SDK_KEY` — the tenant SDK key.
 - `PIKD_USER` — a stable, opaque test-user reference.
 - `PIKD_UI_LOCALE` — the PIKD interface language: `ru` or `kk`.
-- `PIKD_MARKER_SCAN` and `PIKD_QR_SCAN` — enable poster recognition and QR fallback for the demo.
-- `PIKD_SHOW_MAP_TAB` — set to `false` for the poster campaign.
+- `PIKD_QR_SCAN` — enables the QR scanner on the camera tab. Defaults to `true` in the demo.
+- `PIKD_SHOW_MAP_TAB` — set to `true` to show Explore. The demo opens on Mechanics by default.
 
 You provide:
 
-- Flutter 3.47.8 to reproduce the demo’s dependency lockfile.
+- Flutter 3.47 or later with Dart 3.13 or later to reproduce the demo lockfile.
 - A physical ARKit- or ARCore-capable device for AR verification.
 - Your Google Maps SDK keys for Explore.
 - Normal Apple and Android application signing configuration.
@@ -72,7 +72,7 @@ Connect a physical iPhone, find its identifier with `flutter devices`, then run:
 FLUTTER_DEVICE_ID=YOUR_IOS_DEVICE ./scripts/run-ios.sh
 ```
 
-Flutter 3.44+ resolves the PIKDARKit binary through Swift Package Manager. The
+Flutter resolves the PIKDARKit binary through Swift Package Manager. The
 demo already declares iOS 15, camera/location usage descriptions, and Google
 Maps initialization.
 
@@ -104,11 +104,11 @@ that also uses AndroidX FragmentActivity plugins such as `local_auth`. When AR
 opens, the SDK automatically checks Google Play Services for AR and offers its
 standard install/update flow where required.
 
-## 4. Try the poster and QR flow
+## 4. Try QR collection
 
-1. Select **Open PIKD**, then open AR and grant camera and location access.
-2. Point the camera at a campaign poster, then collect the item it reveals.
-3. Use the QR button with a different eligible claim to try the fallback.
+1. Select **Open PIKD**. Grant camera and location access when prompted.
+2. Tap the camera tab and scan an eligible campaign QR code.
+3. Collect the item that appears in AR. Cancel the scanner to return to your current tab.
 4. Open **Mechanics**, **Leaderboard**, and **My Collections** to view the campaign and items.
 
 ## Troubleshooting
@@ -122,7 +122,7 @@ standard install/update flow where required.
 | Map loads but no collectible appears | Confirm PIKD has enabled content near your test location. |
 | No Collect action | Move within the configured 5-metre collection radius. |
 | AR camera does not open | Use a supported physical device and grant camera/location permissions. |
-| SwiftPM or PIKDARKit error | Use Flutter 3.47.8 and rerun the iOS script. |
+| SwiftPM or PIKDARKit error | Check the demo Flutter and Dart requirements above, then rerun the iOS script. |
 | `google_maps_flutter_ios` SwiftPM warning | This is an upstream Maps-plugin warning. Flutter currently falls back to CocoaPods for that plugin. |
 
 ## Credentials and licence
